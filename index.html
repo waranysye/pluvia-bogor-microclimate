@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pluvia - Bogor Micro-Weather & Sheltered Angkot Route Finder (iOS/watchOS Concept)</title>
+    <meta name="description" content="Simulasi Portofolio Pluvia: Asisten Cuaca Mikro & Rute Angkot Bogor. Solusi iOS/watchOS berbasis WeatherKit dan SwiftUI untuk Kota Hujan Bogor.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background-glows">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <span class="pluvia-logo-icon">☔</span>
+            <div class="logo-text">
+                <h1>PLUVIA</h1>
+                <span class="badge-wip">iOS & watchOS Concept • WIP</span>
+            </div>
+        </div>
+        <div class="header-nav">
+            <span class="author-tag">Dibuat untuk Apple Developer Showcase</span>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- LEFT PANEL: Portofolio Story, Widget Showcase & Sandbox Map -->
+        <section class="left-panel">
+            <!-- Portfolio Story Card -->
+            <article class="portfolio-story-card card-blur">
+                <div class="accent-bar"></div>
+                <h2>☔ Kisah di Balik Pluvia</h2>
+                <p class="story-text">
+                    <strong>Bogor dikenal sebagai Kota Hujan</strong> dengan karakteristik cuaca ekstrem yang bersifat sangat lokal (<em>microclimate</em>). Hujan lebat bisa mengguyur satu jalan utama, sementara jalan di kecamatan tetangga tetap kering benderang. 
+                </p>
+                <p class="story-text">
+                    Hal ini diperparah oleh ketiadaan jadwal angkot yang pasti. Komuter seringkali terjebak badai saat berjalan kaki atau menunggu di titik transit yang tidak beratap. <strong>Pluvia</strong> memecahkan dilema ini dengan memanfaatkan data presisi hiperlokal GPS via <strong>Apple WeatherKit</strong> dan merancang <strong>Rute Angkot Teduh (Sheltered Router)</strong> untuk meminimalkan paparan hujan deras.
+                </p>
+                <div class="tech-stack-pills">
+                    <span class="pill"><span class="pill-dot swiftui-dot"></span>SwiftUI</span>
+                    <span class="pill"><span class="pill-dot weatherkit-dot"></span>WeatherKit</span>
+                    <span class="pill"><span class="pill-dot watchos-dot"></span>watchOS Companion</span>
+                    <span class="pill"><span class="pill-dot widgetkit-dot"></span>WidgetKit</span>
+                </div>
+            </article>
+
+            <!-- Bogor Microclimate Sandbox Controller -->
+            <div class="sandbox-controller card-blur">
+                <div class="card-header">
+                    <h3>🗺️ Bogor Sandbox & Microclimate Map</h3>
+                    <p class="card-subtitle">Klik kecamatan untuk mengatur cuaca mikro & koordinat GPS</p>
+                </div>
+
+                <div class="sandbox-layout">
+                    <!-- Interactive SVG Map of Bogor -->
+                    <div class="map-wrapper">
+                        <svg id="bogor-map" viewBox="0 0 400 400" width="100%" height="100%">
+                            <!-- Bogor Utara -->
+                            <path id="sub-utara" class="map-district active" d="M120,40 L280,40 L340,140 L230,170 L120,130 Z" />
+                            <!-- Tanah Sareal -->
+                            <path id="sub-tanah-sareal" class="map-district" d="M40,110 L120,130 L230,170 L140,240 L40,180 Z" />
+                            <!-- Bogor Tengah -->
+                            <path id="sub-tengah" class="map-district" d="M140,240 L230,170 L280,180 L290,260 L180,290 Z" />
+                            <!-- Bogor Timur -->
+                            <path id="sub-timur" class="map-district" d="M280,180 L360,160 L370,280 L290,260 Z" />
+                            <!-- Bogor Barat -->
+                            <path id="sub-barat" class="map-district" d="M40,180 L140,240 L180,290 L90,360 L20,280 Z" />
+                            <!-- Bogor Selatan -->
+                            <path id="sub-selatan" class="map-district" d="M180,290 L290,260 L370,280 L320,380 L130,370 Z" />
+                            
+                            <!-- Labels placed dynamically or hardcoded inside -->
+                            <text x="210" y="90" class="map-label">Bogor Utara</text>
+                            <text x="95" y="165" class="map-label">Tanah Sareal</text>
+                            <text x="200" y="235" class="map-label">Bogor Tengah</text>
+                            <text x="310" y="225" class="map-label">Bogor Timur</text>
+                            <text x="90" y="275" class="map-label">Bogor Barat</text>
+                            <text x="240" y="335" class="map-label">Bogor Selatan</text>
+                        </svg>
+                    </div>
+
+                    <!-- Weather Preset Selector for Selected District -->
+                    <div class="weather-selector-panel">
+                        <div class="selected-district-info">
+                            <h4 id="active-district-name">Bogor Utara</h4>
+                            <span id="active-district-coords" class="gps-coords">Lat: -6.5584, Lon: 106.8061</span>
+                        </div>
+                        <div class="preset-buttons">
+                            <button class="preset-btn btn-sunny active" data-weather="sunny" id="btn-sunny">
+                                <span class="btn-icon">☀️</span> Cerah
+                            </button>
+                            <button class="preset-btn btn-drizzle" data-weather="drizzle" id="btn-drizzle">
+                                <span class="btn-icon">🌦️</span> Gerimis
+                            </button>
+                            <button class="preset-btn btn-rain" data-weather="rain" id="btn-rain">
+                                <span class="btn-icon">🌧️</span> Hujan Lebat
+                            </button>
+                            <button class="preset-btn btn-storm" data-weather="storm" id="btn-storm">
+                                <span class="btn-icon">⛈️</span> Badai Petir
+                            </button>
+                        </div>
+                        <div class="weatherkit-mock-badge">
+                            <svg class="apple-weather-logo" viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="currentColor" d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z"/>
+                                <path fill="currentColor" d="M12.5,6H11v7.5l5.5,3.3,0.8-1.3-4.8-2.9Z"/>
+                            </svg>
+                            <span>Simulated WeatherKit Core Engine</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SwiftUI Widget Showroom -->
+            <div class="widget-showroom card-blur">
+                <div class="card-header">
+                    <h3>📱 iOS Home Screen Widgets (SwiftUI Concept)</h3>
+                    <p class="card-subtitle">Widget dinamis berubah warna sesuai intensitas hujan di sekitar GPS user</p>
+                </div>
+                
+                <div class="widget-grid">
+                    <!-- Small Widget -->
+                    <div class="widget-card widget-small" id="widget-s">
+                        <div class="widget-header">
+                            <span class="widget-app-icon">☔</span>
+                            <span class="widget-time">12:30</span>
+                        </div>
+                        <div class="widget-body">
+                            <div class="widget-temp">28°</div>
+                            <div class="widget-district-label">Bogor Utara</div>
+                            <div class="widget-precip-status">Cerah</div>
+                        </div>
+                        <div class="widget-footer">
+                            <div class="precip-bar-bg">
+                                <div class="precip-bar-fill" id="widget-s-precip" style="width: 10%;"></div>
+                            </div>
+                            <span class="precip-val" id="widget-s-precip-text">10%</span>
+                        </div>
+                    </div>
+
+                    <!-- Medium Widget -->
+                    <div class="widget-card widget-medium" id="widget-m">
+                        <div class="widget-split">
+                            <div class="widget-left">
+                                <span class="widget-app-name">☔ Pluvia Alert</span>
+                                <div class="widget-district-title" id="widget-m-district">Bogor Utara</div>
+                                <div class="widget-weather-desc" id="widget-m-desc">Aman dari hujan lebat 60 mnt kedepan</div>
+                                <div class="widget-coordinates" id="widget-m-coords">GPS: -6.558, 106.806</div>
+                            </div>
+                            <div class="widget-right">
+                                <div class="widget-ring-container">
+                                    <svg class="progress-ring" width="60" height="60">
+                                        <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="transparent" r="24" cx="30" cy="30" />
+                                        <circle class="progress-ring-circle" id="widget-m-ring" stroke="#10b981" stroke-width="4" stroke-linecap="round" fill="transparent" r="24" cx="30" cy="30" stroke-dasharray="150.79" stroke-dashoffset="135" />
+                                    </svg>
+                                    <div class="widget-ring-text" id="widget-m-precip-val">10%</div>
+                                </div>
+                                <span class="widget-precip-label">Precip Prob</span>
+                            </div>
+                        </div>
+                        <div class="widget-angkot-status" id="widget-m-angkot">
+                            <span>🟢 Rute Angkot Terdekat: Terlindungi (Teduh)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: iPhone 16 Pro & Apple Watch Ultra Simulators -->
+        <section class="right-panel">
+            <!-- Simulator Switcher (Optional, but showing side by side is much better) -->
+            <div class="simulators-container">
+                
+                <!-- iPhone 16 Pro Simulator -->
+                <div class="simulator-wrapper iphone-wrapper">
+                    <div class="device-label">iPhone 16 Pro Simulator</div>
+                    <div class="iphone-16-pro">
+                        <!-- Speaker ear piece -->
+                        <div class="iphone-speaker"></div>
+                        <!-- Screen Frame -->
+                        <div class="iphone-screen">
+                            <!-- Dynamic Island -->
+                            <div class="dynamic-island" id="dynamic-island">
+                                <div class="island-content">
+                                    <span class="island-emoji">☀️</span>
+                                    <span class="island-text">Pluvia: Cerah</span>
+                                </div>
+                            </div>
+
+                            <!-- Rain Overlay on iPhone Screen -->
+                            <div class="rain-overlay" id="iphone-rain-overlay"></div>
+                            
+                            <!-- Flash Overlay for Thunderstorms -->
+                            <div class="flash-overlay" id="iphone-flash-overlay"></div>
+
+                            <!-- iOS Status Bar -->
+                            <div class="iphone-status-bar">
+                                <span class="status-time">09:30</span>
+                                <div class="status-icons">
+                                    <span>📶</span>
+                                    <span>5G</span>
+                                    <span>🔋 92%</span>
+                                </div>
+                            </div>
+
+                            <!-- Pluvia App Content Container -->
+                            <div class="pluvia-app-container">
+                                
+                                <!-- App Header -->
+                                <header class="app-header">
+                                    <div class="app-branding">
+                                        <span class="app-icon">☔</span>
+                                        <h2>Pluvia</h2>
+                                    </div>
+                                    <div class="app-location-selector">
+                                        <span class="active-badge">WeatherKit Active</span>
+                                    </div>
+                                </header>
+
+                                <!-- Navigation Tab System -->
+                                <div class="app-tabs-header">
+                                    <button class="tab-btn active" id="tab-weather-btn">🌦️ Cuaca Mikro</button>
+                                    <button class="tab-btn" id="tab-angkot-btn">🚐 Rute Angkot</button>
+                                </div>
+
+                                <!-- Tab Content Panel -->
+                                <div class="app-content-scroll">
+                                    
+                                    <!-- TAB 1: WEATHER ENGINE -->
+                                    <div class="tab-content active" id="tab-weather-content">
+                                        <div class="weather-hero-card">
+                                            <span class="weather-hero-icon" id="iphone-weather-icon">☀️</span>
+                                            <h3 class="weather-hero-temp" id="iphone-weather-temp">28°C</h3>
+                                            <div class="weather-hero-condition" id="iphone-weather-condition">Cerah Benderang</div>
+                                            <p class="weather-hero-location" id="iphone-weather-loc">Kec. Bogor Utara</p>
+                                        </div>
+
+                                        <div class="stats-grid">
+                                            <div class="stat-card">
+                                                <span class="stat-label">Precip Prob</span>
+                                                <span class="stat-value" id="stat-precip-prob">10%</span>
+                                            </div>
+                                            <div class="stat-card">
+                                                <span class="stat-label">Intensitas</span>
+                                                <span class="stat-value" id="stat-precip-intensity">0 mm/h</span>
+                                            </div>
+                                            <div class="stat-card">
+                                                <span class="stat-label">Kelembaban</span>
+                                                <span class="stat-value" id="stat-humidity">78%</span>
+                                            </div>
+                                            <div class="stat-card">
+                                                <span class="stat-label">Kecepatan Angin</span>
+                                                <span class="stat-value" id="stat-wind">12 km/h</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Hyperlocal Live Precip Forecast -->
+                                        <div class="micro-forecast-card">
+                                            <h4>📊 Live Rain intensity (Apple WeatherKit)</h4>
+                                            <p class="forecast-alert" id="iphone-forecast-alert">Langit aman di area Anda selama 60 menit kedepan.</p>
+                                            
+                                            <!-- Mini Chart -->
+                                            <div class="chart-container">
+                                                <div class="chart-y-axis">
+                                                    <span>Ext</span>
+                                                    <span>Hvy</span>
+                                                    <span>Mod</span>
+                                                    <span>Dry</span>
+                                                </div>
+                                                <div class="chart-bars" id="precip-chart-bars">
+                                                    <!-- Generated dynamically by JS -->
+                                                </div>
+                                            </div>
+                                            <div class="chart-x-labels">
+                                                <span>Sekarang</span>
+                                                <span>30 Mnt</span>
+                                                <span>60 Mnt</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- TAB 2: ANGKOT ROUTE FINDER -->
+                                    <div class="tab-content" id="tab-angkot-content">
+                                        <div class="route-finder-inputs">
+                                            <div class="input-group">
+                                                <label>Asal Komuter (Current GPS)</label>
+                                                <div class="fake-input">📍 <span id="route-origin">Kec. Bogor Utara</span></div>
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Tujuan Perjalanan</label>
+                                                <select id="route-destination-select">
+                                                    <option value="kebun-raya">Stasiun Bogor / Kebun Raya (Bogor Tengah)</option>
+                                                    <option value="baranangsiang">Terminal Baranangsiang (Bogor Timur)</option>
+                                                    <option value="bunderan-yasmin">Lotte Mart Yasmin (Tanah Sareal)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="route-results-header">
+                                            <h4>Rekomendasi Rute Angkot Pluvia</h4>
+                                        </div>
+
+                                        <div class="routes-container" id="routes-list">
+                                            <!-- Dynamic Routes rendered here by JS -->
+                                        </div>
+
+                                        <div class="route-explainer">
+                                            <p>💡 <strong>Rute Teduh (Sheltered Route)</strong> memanfaatkan lintasan angkot dengan titik transit berteduh (shelter tertutup, koridor layang, atau area stasiun) dan menghindari jalan dengan potensi genangan parah.</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- iOS Tab Bar -->
+                                <footer class="iphone-tab-bar">
+                                    <div class="tab-bar-item active" id="bar-weather-tab">
+                                        <span class="tab-bar-icon">🌦️</span>
+                                        <span class="tab-bar-label">Cuaca</span>
+                                    </div>
+                                    <div class="tab-bar-item" id="bar-angkot-tab">
+                                        <span class="tab-bar-icon">🚐</span>
+                                        <span class="tab-bar-label">Angkot</span>
+                                    </div>
+                                </footer>
+
+                            </div>
+                        </div>
+                        <div class="iphone-home-indicator"></div>
+                    </div>
+                </div>
+
+                <!-- Apple Watch Ultra Simulator -->
+                <div class="simulator-wrapper watch-wrapper">
+                    <div class="device-label">Apple Watch Ultra Simulator</div>
+                    <div class="apple-watch-ultra">
+                        <div class="watch-case">
+                            <!-- Action Button (left) -->
+                            <div class="watch-button-action"></div>
+                            <!-- Speaker slots (left) -->
+                            <div class="watch-speaker-holes"></div>
+                            
+                            <!-- Screen Bezel -->
+                            <div class="watch-bezel">
+                                <div class="watch-screen">
+                                    <!-- watchOS Status Bar -->
+                                    <div class="watch-status-bar">
+                                        <span class="watch-time">09:30</span>
+                                        <span class="watch-gps-status">🟢 GPS</span>
+                                    </div>
+
+                                    <!-- watchOS App Interface -->
+                                    <div class="watch-app-content">
+                                        <div class="watch-header">
+                                            <span class="watch-logo">☔ Pluvia</span>
+                                        </div>
+                                        
+                                        <div class="watch-main-stat">
+                                            <div class="watch-ring-gauge">
+                                                <svg width="66" height="66" viewBox="0 0 66 66">
+                                                    <circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,0.08)" stroke-width="4.5" fill="transparent"/>
+                                                    <circle id="watch-precip-ring" cx="33" cy="33" r="28" stroke="#10b981" stroke-dasharray="175.92" stroke-dashoffset="158" stroke-width="4.5" stroke-linecap="round" fill="transparent" transform="rotate(-90 33 33)"/>
+                                                </svg>
+                                                <div class="watch-ring-val" id="watch-precip-val">10%</div>
+                                            </div>
+                                            <div class="watch-weather-text">
+                                                <span class="watch-loc-name" id="watch-loc">Bgr Utara</span>
+                                                <span class="watch-status-label" id="watch-status">Aman / Terang</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="watch-route-widget">
+                                            <span class="widget-title">🚐 Terdekat (Teduh)</span>
+                                            <span class="widget-content" id="watch-angkot-route">Angkot 02 -> Sheltered Walk</span>
+                                        </div>
+
+                                        <button class="watch-alert-demo-btn" id="watch-haptic-btn">
+                                            🚨 Uji Haptic Alert
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Crown & Side Button (right) -->
+                            <div class="watch-crown"></div>
+                            <div class="watch-button-side"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- JS Core Script -->
+    <script src="app.js"></script>
+</body>
+</html>

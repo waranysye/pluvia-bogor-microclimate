@@ -1,0 +1,19 @@
+{
+  "name": "pluvia-concept-showcase",
+  "version": "1.0.0",
+  "description": "Interactive Web Showcase for Pluvia (Bogor Micro-Weather & Sheltered Angkot Route Finder Concept)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000"
+  },
+  "keywords": [
+    "pluvia",
+    "bogor",
+    "weatherkit",
+    "swiftui",
+    "ios",
+    "watchos"
+  ],
+  "author": "Apple Developer Candidate",
+  "license": "MIT"
+}
